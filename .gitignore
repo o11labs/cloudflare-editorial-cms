@@ -1,0 +1,12 @@
+.superpowers/
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+dist/
+build/
+coverage/
+.react-router/
+.DS_Store
+Thumbs.db

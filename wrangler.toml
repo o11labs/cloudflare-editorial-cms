@@ -1,0 +1,33 @@
+name = "cms"
+main = "workers/app.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./build/client"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cms-db"
+database_id = "00000000-0000-0000-0000-000000000000" # Replace with your D1 database ID
+migrations_dir = "drizzle"
+
+# Uncomment once R2 is enabled on your Cloudflare account:
+# [[r2_buckets]]
+# binding = "MEDIA_BUCKET"
+# bucket_name = "cms-media"
+
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "00000000000000000000000000000000" # Replace with your KV namespace ID
+
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Set SESSION_SECRET (and optional TURNSTILE_SECRET_KEY) via `wrangler secret put`
+# or Cloudflare Dashboard > Workers > Settings > Variables and Secrets.
+# For local dev, copy .dev.vars.example to .dev.vars.
