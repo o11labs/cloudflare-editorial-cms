@@ -395,14 +395,18 @@ describe("Public editorial magazine & SEO routes", () => {
     expect(page2Html).toContain("/search?q=paginated-token&amp;page=1");
   });
 
-  it("supports 1-click EN/AR edition switcher via /api/locale cookie and renders Arabic RTL homepage", async () => {
-    const switchRes = await fetchWorker("/api/locale?locale=ar&redirectTo=/");
-    expect(switchRes.status).toBe(302);
-    expect(switchRes.headers.get("Location")).toBe("/");
-    expect(switchRes.headers.get("Set-Cookie")).toContain("cms_lang=ar");
+  it("controls language and RTL/LTR direction exclusively from admin settings and ignores stale cms_lang cookies", async () => {
+    const db = getDb(env.DB);
+    await updateSiteSettings(db, "site_info", {
+      title: "EdgePress",
+      tagline: "Independent bilingual journalism built for the edge.",
+      locale: "ar",
+      direction: "rtl",
+    });
+    await env.CACHE_KV.delete("cache:home");
 
     const arHomeRes = await fetchWorker("/", {
-      headers: { Cookie: "cms_lang=ar" },
+      headers: { Cookie: "cms_lang=en" },
     });
     expect(arHomeRes.status).toBe(200);
     const arHtml = await arHomeRes.text();

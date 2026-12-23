@@ -144,46 +144,14 @@ export function isArabicText(text: string): boolean {
   return /[\u0600-\u06FF]/.test(text);
 }
 
-export function parseLocaleOverride(request?: Request): "en" | "ar" | null {
-  if (!request) return null;
-  try {
-    const langParam = new URL(request.url).searchParams
-      .get("lang")
-      ?.trim()
-      .toLowerCase();
-    if (langParam === "en" || langParam === "ar") {
-      return langParam;
-    }
-  } catch {
-    // Ignore malformed URLs.
-  }
-
-  const cookieHeader = request.headers.get("Cookie");
-  if (!cookieHeader) return null;
-  const match = cookieHeader.match(/(?:^|;\s*)cms_lang=(en|ar)(?:;|$)/i);
-  if (match && match[1]) {
-    const val = match[1].toLowerCase();
-    if (val === "en" || val === "ar") {
-      return val;
-    }
-  }
-
+export function parseLocaleOverride(_request?: Request): "en" | "ar" | null {
   return null;
 }
 
 export function applyLocaleOverride<
   T extends { siteInfo: { locale: string; direction: "ltr" | "rtl" } },
->(settings: T, request?: Request): T {
-  const override = parseLocaleOverride(request);
-  if (!override) return settings;
-  return {
-    ...settings,
-    siteInfo: {
-      ...settings.siteInfo,
-      locale: override,
-      direction: override === "ar" ? "rtl" : "ltr",
-    },
-  };
+>(settings: T, _request?: Request): T {
+  return settings;
 }
 
 export function filterArticlesByEdition<T extends { title: string }>(

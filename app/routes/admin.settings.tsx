@@ -10,7 +10,8 @@ import {
   Sliders,
   Sparkles,
 } from "lucide-react";
-import { Form, useActionData, useLoaderData } from "react-router";
+import { useEffect, useState } from "react";
+import { data, Form, useActionData, useLoaderData } from "react-router";
 import { normalizeSiteSettings } from "~/components/theme/ThemeTokens";
 import { getDb } from "~/db/client";
 import { requireAuth } from "~/lib/auth.server";
@@ -253,15 +254,31 @@ export async function action({ request, context }: Route.ActionArgs) {
 
   await purgeContentCache(env.CACHE_KV);
 
-  return {
-    ok: true,
-    message: "Site Control Center settings saved and edge cache purged.",
-  };
+  return data(
+    {
+      ok: true,
+      message: "Site Control Center settings saved and edge cache purged.",
+    },
+    {
+      headers: {
+        "Set-Cookie": "cms_lang=; Path=/; Max-Age=0; SameSite=Lax",
+      },
+    },
+  );
 }
 
 export default function AdminSettingsRoute() {
   const { settings, robotsTxt, adsTxt } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
+  const [locale, setLocale] = useState(settings.siteInfo.locale);
+  const [direction, setDirection] = useState<"ltr" | "rtl">(
+    settings.siteInfo.direction,
+  );
+
+  useEffect(() => {
+    setLocale(settings.siteInfo.locale);
+    setDirection(settings.siteInfo.direction);
+  }, [settings.siteInfo.locale, settings.siteInfo.direction]);
 
   return (
     <div className="space-y-6">
@@ -355,7 +372,12 @@ export default function AdminSettingsRoute() {
               </label>
               <select
                 name="locale"
-                defaultValue={settings.siteInfo.locale}
+                value={locale}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setLocale(next);
+                  setDirection(next.startsWith("ar") ? "rtl" : "ltr");
+                }}
                 className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm"
               >
                 <option value="en">English (en)</option>
@@ -368,7 +390,10 @@ export default function AdminSettingsRoute() {
               </label>
               <select
                 name="direction"
-                defaultValue={settings.siteInfo.direction}
+                value={direction}
+                onChange={(e) =>
+                  setDirection(e.target.value === "rtl" ? "rtl" : "ltr")
+                }
                 className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm"
               >
                 <option value="ltr">Left-to-Right (LTR)</option>

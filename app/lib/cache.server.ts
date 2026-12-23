@@ -81,10 +81,18 @@ export async function purgeContentCache(
     }
   }
 
+  const purgeAllContent = !slugs;
+
   await Promise.all([
     ...Array.from(directKeys).map((key) => kv.delete(key)),
     deleteByPrefix(kv, "cache:home:"),
     deleteByPrefix(kv, "cache:category:"),
     deleteByPrefix(kv, "cache:archive:"),
+    ...(purgeAllContent
+      ? [
+          deleteByPrefix(kv, "cache:article:"),
+          deleteByPrefix(kv, "cache:page:"),
+        ]
+      : []),
   ]);
 }

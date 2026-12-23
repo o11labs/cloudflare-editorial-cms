@@ -87,6 +87,7 @@ export function MagazineShell({
 
   return (
     <div
+      dir={settings.siteInfo.direction}
       data-theme-preset={settings.theme.activeTheme}
       className="flex min-h-screen flex-col bg-[var(--cms-bg)] text-[var(--cms-text)]"
       style={themeStyle}
