@@ -7,6 +7,7 @@ import {
   THEME_PRESETS,
   type ThemePreset,
 } from "~/components/theme/ThemeTokens";
+import { PRO_HOMEPAGE_BLOCKS } from "~/lib/homepage-presets";
 import { getTheme, listThemes, resolveThemeId } from "~/themes/registry";
 import { getDb } from "~/db/client";
 import {
@@ -682,6 +683,13 @@ export default function AdminAppearanceRoute() {
                   {item.label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => updateBlocks(PRO_HOMEPAGE_BLOCKS.map((b) => ({ ...b })))}
+                className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+              >
+                Apply Pro Layout
+              </button>
               <button
                 type="button"
                 onClick={() => addBlockWithType("latest_stream")}
