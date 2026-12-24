@@ -66,10 +66,21 @@ export async function loader({ params, request, context }: Route.LoaderArgs) {
     throw new Response("Category not found", { status: 404 });
   }
 
-  const settings = applyLocaleOverride(data.shell.settings, request);
+  const baseSettings = applyLocaleOverride(data.shell.settings, request);
+  const isArabicSection = slug === "arabic";
+  const settings = isArabicSection
+    ? {
+        ...baseSettings,
+        siteInfo: {
+          ...baseSettings.siteInfo,
+          locale: "ar",
+          direction: "rtl" as const,
+        },
+      }
+    : baseSettings;
   const filteredItems = filterArticlesByEdition(
     data.items,
-    settings.siteInfo.locale,
+    isArabicSection ? "ar" : settings.siteInfo.locale,
   );
 
   return {
@@ -99,22 +110,25 @@ export default function CategoryArchiveRoute() {
       footerMenu={shell.footerMenu}
       socialMenu={shell.socialMenu}
       currentPath={`/category/${category.slug}`}
+      activeCategorySlug={category.slug}
     >
-      <ArchiveGrid
-        title={localizedTitle}
-        description={category.description}
-        badge={
-          shell.settings.siteInfo.locale.startsWith("ar")
-            ? "القسم"
-            : "Section"
-        }
-        items={items}
-        total={total}
-        page={page}
-        pageSize={PAGE_SIZE}
-        basePath={`/category/${category.slug}`}
-        locale={shell.settings.siteInfo.locale}
-      />
+      <div dir={category.slug === "arabic" ? "rtl" : undefined}>
+        <ArchiveGrid
+          title={localizedTitle}
+          description={category.description}
+          badge={
+            shell.settings.siteInfo.locale.startsWith("ar")
+              ? "القسم"
+              : "Section"
+          }
+          items={items}
+          total={total}
+          page={page}
+          pageSize={PAGE_SIZE}
+          basePath={`/category/${category.slug}`}
+          locale={shell.settings.siteInfo.locale}
+        />
+      </div>
     </MagazineShell>
   );
 }

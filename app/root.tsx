@@ -51,7 +51,17 @@ export async function loader({ request, context }: Route.LoaderArgs) {
       db,
       normalizeSiteSettings(rawSettings),
     );
-    const normalized = applyLocaleOverride(resolved, request);
+    const isArabicCategory = pathname === "/category/arabic";
+    const normalized = isArabicCategory
+      ? {
+          ...resolved,
+          siteInfo: {
+            ...resolved.siteInfo,
+            locale: "ar",
+            direction: "rtl" as const,
+          },
+        }
+      : applyLocaleOverride(resolved, request);
 
     let maintenanceActive = false;
     if (normalized.maintenance.enabled && !isPrivilegedPath) {

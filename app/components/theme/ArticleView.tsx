@@ -25,6 +25,7 @@ import {
 } from "~/lib/article-format";
 import {
   getPublicTranslations,
+  isArabicText,
   localizeCategoryName,
 } from "~/lib/i18n";
 import {
@@ -154,7 +155,8 @@ export function ArticleView({
   const [readProgress, setReadProgress] = useState(0);
   const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
 
-  const locale = settings.siteInfo.locale;
+  const articleIsArabic = isArabicText(article.title);
+  const locale = articleIsArabic ? "ar" : settings.siteInfo.locale;
   const isArabic = locale.startsWith("ar");
   const t = getPublicTranslations(locale);
 
@@ -451,7 +453,10 @@ export function ArticleView({
 
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Main 8-Column Reading Column */}
-        <article className="min-w-0 lg:col-span-8">
+        <article
+          dir={articleIsArabic ? "rtl" : undefined}
+          className="min-w-0 lg:col-span-8"
+        >
           <div className="rounded-3xl border border-[var(--cms-border)] bg-[var(--cms-surface)] p-6 shadow-xs sm:p-10">
             {/* Compact Breadcrumbs */}
             <nav

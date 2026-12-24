@@ -535,6 +535,25 @@ export function HomepageRenderer({
   const editionFeatured = filterArticlesByEdition(data.featuredArticles, locale);
   const editionVideos = filterArticlesByEdition(data.videoArticles, locale);
 
+  const resolveBlockArticles = (
+    config: Record<string, unknown>,
+    fallbackLimit: number,
+    preferFeatured = false,
+  ) => {
+    const catSlug =
+      typeof config.categorySlug === "string" ? config.categorySlug.trim() : "";
+    const limit = Number(config.limit ?? fallbackLimit) || fallbackLimit;
+    const blockLocale = catSlug === "arabic" ? "ar" : locale;
+    const pool = catSlug
+      ? filterArticlesByEdition(data.categoryArticles[catSlug] ?? [], blockLocale)
+      : preferFeatured && editionFeatured.length > 0
+        ? editionFeatured
+        : editionLatest;
+    const items = pool.slice(0, limit);
+    const catMeta = catSlug ? categories.find((c) => c.slug === catSlug) : undefined;
+    return { catSlug, blockLocale, items, catMeta };
+  };
+
   if (data.blocks.length === 0 && data.latestArticles.length === 0) {
     return (
       <section className="mx-auto max-w-4xl px-4 py-20 text-center">
@@ -618,46 +637,52 @@ export function HomepageRenderer({
         if (block.type === "category_grid") {
           const catSlug =
             typeof config.categorySlug === "string" ? config.categorySlug : "";
+          const isArabicSection = catSlug === "arabic";
+          const blockLocale = isArabicSection ? "ar" : locale;
+          const blockT = isArabicSection ? getPublicTranslations("ar") : t;
           const rawCatItems = data.categoryArticles[catSlug] ?? [];
-          const editionCatItems = filterArticlesByEdition(rawCatItems, locale);
+          const editionCatItems = filterArticlesByEdition(rawCatItems, blockLocale);
           if (editionCatItems.length === 0) return null;
 
           const fresh = editionCatItems.filter((a) => !shownIds.has(a.id));
           const items = fresh.length >= 2 ? fresh : editionCatItems;
           for (const it of items) shownIds.add(it.id);
 
-          const headingTitle = localizeBlockTitle(block.title, locale, catSlug);
+          const headingTitle = isArabicSection
+            ? "القسم العربي"
+            : localizeBlockTitle(block.title, locale, catSlug);
 
           return (
             <section
               key={block.id}
+              dir={isArabicSection ? "rtl" : undefined}
               className="mx-auto mt-12 max-w-7xl px-4 sm:px-6"
             >
               <SectionHeading
                 title={headingTitle}
                 actionHref={catSlug ? `/category/${catSlug}` : undefined}
-                actionLabel={t.viewAll}
+                actionLabel={blockT.viewAll}
               />
 
               {items.length >= 3 ? (
                 <div className="grid gap-6 lg:grid-cols-12">
                   <div className="lg:col-span-6">
-                    <ArticleCard article={items[0]!} locale={locale} />
+                    <ArticleCard article={items[0]!} locale={blockLocale} />
                   </div>
                   <div className="flex flex-col gap-4 lg:col-span-6">
                     {items.slice(1, 4).map((item) => (
-                      <BentoSubCard key={item.id} article={item} locale={locale} />
+                      <BentoSubCard key={item.id} article={item} locale={blockLocale} />
                     ))}
                   </div>
                 </div>
               ) : items.length === 2 ? (
                 <div className="grid gap-6 sm:grid-cols-2">
                   {items.map((item) => (
-                    <ArticleCard key={item.id} article={item} locale={locale} />
+                    <ArticleCard key={item.id} article={item} locale={blockLocale} />
                   ))}
                 </div>
               ) : (
-                <ArticleCard article={items[0]!} locale={locale} horizontal />
+                <ArticleCard article={items[0]!} locale={blockLocale} horizontal />
               )}
             </section>
           );
@@ -958,26 +983,48 @@ export function HomepageRenderer({
 
                     {categories.length > 0 && (
                       <div className="rounded-2xl border border-[var(--cms-border)] bg-[var(--cms-surface)] p-5 shadow-xs">
-                        <h3 className="mb-3 font-display text-sm font-extrabold tracking-tight text-[var(--cms-text)]">
-                          {t.exploreTopics}
-                        </h3>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="mb-3 flex items-center justify-between border-b border-[var(--cms-border)] pb-2.5">
+                          <h3 className="font-display text-sm font-extrabold tracking-tight text-[var(--cms-text)]">
+                            {t.exploreTopics}
+                          </h3>
+                          <span className="text-[11px] font-semibold text-[var(--cms-text-muted)]">
+                            {categories.length}
+                          </span>
+                        </div>
+                        <div className="flex flex-col gap-1.5">
                           {categories.map((cat) => (
                             <Link
                               key={cat.id}
                               to={`/category/${cat.slug}`}
-                              className="inline-flex items-center gap-2 rounded-full border border-[var(--cms-border)] bg-[var(--cms-surface-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--cms-text)] transition hover:border-[var(--cms-primary)]/40 hover:bg-[var(--cms-surface)] hover:text-[var(--cms-primary)]"
+                              className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--cms-border)]/70 bg-[var(--cms-surface-muted)]/55 px-3.5 py-2.5 text-[13px] font-semibold text-[var(--cms-text)] transition hover:border-[var(--cms-primary)]/40 hover:bg-[var(--cms-surface)] hover:text-[var(--cms-primary)] hover:shadow-xs"
                             >
-                              <span
-                                className="h-2 w-2 rounded-full"
-                                style={{
-                                  backgroundColor: cat.color || "#2563eb",
-                                }}
+                              <span className="flex min-w-0 items-center gap-2.5">
+                                <span
+                                  className="h-3.5 w-1 shrink-0 rounded-full"
+                                  style={{
+                                    backgroundColor: cat.color || "#2563eb",
+                                  }}
+                                  aria-hidden="true"
+                                />
+                                <span
+                                  className="h-2 w-2 shrink-0 rounded-full"
+                                  style={{
+                                    backgroundColor: cat.color || "#2563eb",
+                                  }}
+                                  aria-hidden="true"
+                                />
+                                <span className="truncate">
+                                  {localizeCategoryName(
+                                    cat.name,
+                                    locale,
+                                    cat.slug,
+                                  )}
+                                </span>
+                              </span>
+                              <ArrowUpRight
+                                className="h-3.5 w-3.5 shrink-0 text-[var(--cms-text-muted)] opacity-60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--cms-primary)] group-hover:opacity-100"
                                 aria-hidden="true"
                               />
-                              <span>
-                                {localizeCategoryName(cat.name, locale, cat.slug)}
-                              </span>
                             </Link>
                           ))}
                         </div>
@@ -1302,6 +1349,378 @@ export function HomepageRenderer({
                   <span>{buttonLabel}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
+              </div>
+            </section>
+          );
+        }
+
+        if (block.type === "editors_picks_mosaic") {
+          const { catSlug, blockLocale, items, catMeta } = resolveBlockArticles(
+            config,
+            6,
+            true,
+          );
+          const pool = items.length > 0 ? items : editionLatest.slice(0, 6);
+          if (pool.length === 0) return null;
+          const bt = getPublicTranslations(blockLocale);
+          const lead = pool[0]!;
+          const middle = pool.slice(1, 3);
+          const list = pool.slice(3, 6);
+          return (
+            <section
+              key={block.id}
+              dir={catSlug === "arabic" ? "rtl" : undefined}
+              className="mx-auto mt-12 max-w-7xl px-4 sm:px-6"
+            >
+              <SectionHeading
+                title={localizeBlockTitle(
+                  block.title,
+                  blockLocale,
+                  blockLocale.startsWith("ar")
+                    ? "اختيارات المحررين"
+                    : "Editors' Picks",
+                )}
+                actionHref={catMeta ? `/category/${catMeta.slug}` : undefined}
+                actionLabel={catMeta ? bt.viewAll : undefined}
+              />
+              <div className="grid gap-5 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <ArticleCard article={lead} locale={blockLocale} featured />
+                </div>
+
+                {middle.length > 0 && (
+                  <div className="grid gap-5 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
+                    {middle.map((item) => (
+                      <article
+                        key={item.id}
+                        className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--cms-border)] bg-[var(--cms-surface)] shadow-xs transition hover:border-[var(--cms-primary)]/40 hover:shadow-md"
+                      >
+                        <Link
+                          to={`/article/${item.slug}`}
+                          className="relative block aspect-[16/9] overflow-hidden bg-[var(--cms-surface-muted)]"
+                        >
+                          <img
+                            src={resolveArticleCoverUrl(item)}
+                            alt={item.coverMedia?.altText ?? item.title}
+                            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                            loading="lazy"
+                          />
+                          {item.primaryCategory && (
+                            <span className="absolute top-2.5 start-2.5 rounded-full bg-slate-950/75 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                              {localizeCategoryName(
+                                item.primaryCategory.name,
+                                blockLocale,
+                                item.primaryCategory.slug,
+                              )}
+                            </span>
+                          )}
+                        </Link>
+                        <div className="p-4">
+                          <h3
+                            dir="auto"
+                            className="line-clamp-2 font-display text-base font-bold leading-snug text-[var(--cms-text)] group-hover:text-[var(--cms-primary)]"
+                          >
+                            <Link to={`/article/${item.slug}`}>
+                              {item.title}
+                            </Link>
+                          </h3>
+                          <div className="mt-2.5">
+                            <AuthorMeta article={item} locale={blockLocale} />
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                <div className="rounded-2xl border border-[var(--cms-border)] bg-[var(--cms-surface)] p-5 shadow-xs lg:col-span-3">
+                  <div className="mb-3 flex items-center justify-between border-b border-[var(--cms-border)] pb-2.5">
+                    <span className="text-xs font-extrabold tracking-wider text-[var(--cms-primary)] uppercase">
+                      {blockLocale.startsWith("ar")
+                        ? "مختارات سريعة"
+                        : "Staff Briefing"}
+                    </span>
+                  </div>
+                  <ol className="divide-y divide-[var(--cms-border)]/70">
+                    {(list.length > 0 ? list : pool.slice(1, 5)).map(
+                      (item, idx) => (
+                        <li key={item.id} className="py-3 first:pt-0 last:pb-0">
+                          <Link
+                            to={`/article/${item.slug}`}
+                            className="group flex items-start gap-3"
+                          >
+                            <span className="font-display text-lg font-extrabold leading-none text-[var(--cms-primary)]/45 tabular-nums group-hover:text-[var(--cms-primary)]">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <div className="min-w-0">
+                              <h4
+                                dir="auto"
+                                className="line-clamp-2 text-sm font-bold leading-snug text-[var(--cms-text)] group-hover:text-[var(--cms-primary)]"
+                              >
+                                {item.title}
+                              </h4>
+                              <p className="mt-1 text-[11px] text-[var(--cms-text-muted)]">
+                                {bt.minShort(item.readingTimeMin)}
+                              </p>
+                            </div>
+                          </Link>
+                        </li>
+                      ),
+                    )}
+                  </ol>
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (block.type === "magazine_feature_split") {
+          const { catSlug, blockLocale, items, catMeta } = resolveBlockArticles(
+            config,
+            5,
+          );
+          const pool = items.length > 0 ? items : editionLatest.slice(0, 5);
+          if (pool.length === 0) return null;
+          const bt = getPublicTranslations(blockLocale);
+          const lead = pool[0]!;
+          const sideItems = pool.slice(1, 5);
+          return (
+            <section
+              key={block.id}
+              dir={catSlug === "arabic" ? "rtl" : undefined}
+              className="mx-auto mt-12 max-w-7xl px-4 sm:px-6"
+            >
+              <SectionHeading
+                title={localizeBlockTitle(
+                  block.title,
+                  blockLocale,
+                  blockLocale.startsWith("ar") ? "ملف خاص" : "In Focus",
+                )}
+                actionHref={catMeta ? `/category/${catMeta.slug}` : undefined}
+                actionLabel={catMeta ? bt.viewAll : undefined}
+              />
+              <div className="grid gap-6 lg:grid-cols-12">
+                <div className="lg:col-span-6">
+                  <ArticleCard article={lead} locale={blockLocale} />
+                </div>
+                <div className="flex flex-col justify-between divide-y divide-[var(--cms-border)] rounded-2xl border border-[var(--cms-border)] bg-[var(--cms-surface)] p-5 shadow-xs lg:col-span-6">
+                  {sideItems.map((item) => (
+                    <article
+                      key={item.id}
+                      className="group flex items-center gap-4 py-3.5 first:pt-0 last:pb-0"
+                    >
+                      <Link
+                        to={`/article/${item.slug}`}
+                        className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-[var(--cms-surface-muted)]"
+                      >
+                        <img
+                          src={resolveArticleCoverUrl(item)}
+                          alt={item.coverMedia?.altText ?? item.title}
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.05]"
+                          loading="lazy"
+                        />
+                      </Link>
+                      <div className="min-w-0 flex-1">
+                        {item.primaryCategory && (
+                          <span
+                            className="inline-block text-[10px] font-bold tracking-wider uppercase"
+                            style={{
+                              color:
+                                item.primaryCategory.color ||
+                                "var(--cms-primary)",
+                            }}
+                          >
+                            {localizeCategoryName(
+                              item.primaryCategory.name,
+                              blockLocale,
+                              item.primaryCategory.slug,
+                            )}
+                          </span>
+                        )}
+                        <h3
+                          dir="auto"
+                          className="mt-1 line-clamp-2 font-display text-sm font-bold leading-snug text-[var(--cms-text)] group-hover:text-[var(--cms-primary)] sm:text-base"
+                        >
+                          <Link to={`/article/${item.slug}`}>{item.title}</Link>
+                        </h3>
+                        <div className="mt-1.5">
+                          <AuthorMeta article={item} locale={blockLocale} />
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (block.type === "compact_news_list") {
+          const { catSlug, blockLocale, items, catMeta } = resolveBlockArticles(
+            config,
+            6,
+          );
+          const pool = items.length > 0 ? items : editionLatest.slice(0, 6);
+          if (pool.length === 0) return null;
+          const bt = getPublicTranslations(blockLocale);
+          return (
+            <section
+              key={block.id}
+              dir={catSlug === "arabic" ? "rtl" : undefined}
+              className="mx-auto mt-12 max-w-7xl px-4 sm:px-6"
+            >
+              <SectionHeading
+                title={localizeBlockTitle(
+                  block.title,
+                  blockLocale,
+                  blockLocale.startsWith("ar") ? "موجز الأخبار" : "News Wire",
+                )}
+                actionHref={catMeta ? `/category/${catMeta.slug}` : undefined}
+                actionLabel={catMeta ? bt.viewAll : undefined}
+              />
+              <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                {pool.map((item) => (
+                  <article
+                    key={item.id}
+                    className="group flex items-center gap-3.5 rounded-2xl border border-[var(--cms-border)] bg-[var(--cms-surface)] p-3.5 shadow-xs transition hover:border-[var(--cms-primary)]/40 hover:shadow-sm"
+                  >
+                    <Link
+                      to={`/article/${item.slug}`}
+                      className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[var(--cms-surface-muted)]"
+                    >
+                      <img
+                        src={resolveArticleCoverUrl(item)}
+                        alt={item.coverMedia?.altText ?? item.title}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    </Link>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 text-[11px] font-semibold text-[var(--cms-text-muted)]">
+                        {item.primaryCategory && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{
+                                backgroundColor:
+                                  item.primaryCategory.color || "#2563eb",
+                              }}
+                              aria-hidden="true"
+                            />
+                            <span className="truncate">
+                              {localizeCategoryName(
+                                item.primaryCategory.name,
+                                blockLocale,
+                                item.primaryCategory.slug,
+                              )}
+                            </span>
+                          </span>
+                        )}
+                        <span aria-hidden="true">·</span>
+                        <span className="shrink-0">
+                          {bt.minShort(item.readingTimeMin)}
+                        </span>
+                      </div>
+                      <h3
+                        dir="auto"
+                        className="mt-1 line-clamp-2 font-display text-sm font-bold leading-snug text-[var(--cms-text)] group-hover:text-[var(--cms-primary)]"
+                      >
+                        <Link to={`/article/${item.slug}`}>{item.title}</Link>
+                      </h3>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        }
+
+        if (block.type === "opinion_columns") {
+          const { catSlug, blockLocale, items, catMeta } = resolveBlockArticles(
+            config,
+            3,
+          );
+          const pool = items.length > 0 ? items : editionLatest.slice(0, 3);
+          if (pool.length === 0) return null;
+          const bt = getPublicTranslations(blockLocale);
+          return (
+            <section
+              key={block.id}
+              dir={catSlug === "arabic" ? "rtl" : undefined}
+              className="mx-auto mt-12 max-w-7xl px-4 sm:px-6"
+            >
+              <SectionHeading
+                title={localizeBlockTitle(
+                  block.title,
+                  blockLocale,
+                  blockLocale.startsWith("ar")
+                    ? "آراء وتحليلات"
+                    : "Opinion & Analysis",
+                )}
+                actionHref={catMeta ? `/category/${catMeta.slug}` : undefined}
+                actionLabel={catMeta ? bt.viewAll : undefined}
+              />
+              <div className="grid gap-5 md:grid-cols-3">
+                {pool.map((item) => {
+                  const authorName = item.author?.name ?? bt.editorialDesk;
+                  return (
+                    <article
+                      key={item.id}
+                      className="group flex flex-col justify-between rounded-2xl border border-[var(--cms-border)] bg-[var(--cms-surface-muted)]/60 p-6 shadow-xs transition hover:border-[var(--cms-primary)]/40 hover:bg-[var(--cms-surface)] hover:shadow-md"
+                    >
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--cms-primary)]/12 font-display text-sm font-extrabold text-[var(--cms-primary)]"
+                          >
+                            {getAuthorInitials(authorName)}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate text-xs font-bold text-[var(--cms-text)] capitalize">
+                              {authorName}
+                            </p>
+                            <p className="text-[11px] text-[var(--cms-text-muted)]">
+                              {formatShortDate(item.publishedAt, blockLocale)}
+                            </p>
+                          </div>
+                        </div>
+                        <h3
+                          dir="auto"
+                          className="mt-4 font-display text-lg font-extrabold italic leading-snug text-[var(--cms-text)] group-hover:text-[var(--cms-primary)]"
+                        >
+                          <Link to={`/article/${item.slug}`}>
+                            “{item.title}”
+                          </Link>
+                        </h3>
+                        {item.excerpt && (
+                          <p
+                            dir="auto"
+                            className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[var(--cms-text-muted)]"
+                          >
+                            {item.excerpt}
+                          </p>
+                        )}
+                      </div>
+                      <div className="mt-5 border-t border-[var(--cms-border)]/70 pt-3">
+                        <Link
+                          to={`/article/${item.slug}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--cms-primary)] hover:underline"
+                        >
+                          <span>
+                            {blockLocale.startsWith("ar")
+                              ? "اقرأ المقال"
+                              : "Read Column"}
+                          </span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </section>
           );

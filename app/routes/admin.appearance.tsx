@@ -315,6 +315,22 @@ export default function AdminAppearanceRoute() {
           buttonUrl: "#newsletter-cta",
         },
       },
+      editors_picks_mosaic: {
+        title: "Editors' Picks",
+        config: { limit: 6 },
+      },
+      magazine_feature_split: {
+        title: "In Focus",
+        config: { categorySlug: "culture", limit: 5 },
+      },
+      compact_news_list: {
+        title: "News Wire",
+        config: { limit: 6 },
+      },
+      opinion_columns: {
+        title: "Opinion & Analysis",
+        config: { limit: 3 },
+      },
     };
     const chosen = presets[type];
     updateBlocks([
@@ -646,6 +662,10 @@ export default function AdminAppearanceRoute() {
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
+                  { type: "editors_picks_mosaic", label: "+ Mosaic" },
+                  { type: "magazine_feature_split", label: "+ Feature Split" },
+                  { type: "compact_news_list", label: "+ News Wire" },
+                  { type: "opinion_columns", label: "+ Opinion" },
                   { type: "quote_callout", label: "+ Quote" },
                   { type: "author_spotlight", label: "+ Authors" },
                   { type: "topic_hubs", label: "+ Topic Hubs" },

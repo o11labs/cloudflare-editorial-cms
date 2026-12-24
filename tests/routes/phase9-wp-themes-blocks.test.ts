@@ -223,4 +223,48 @@ describe("Phase 9: /admin/themes, Custom Blocks & Quick Edit", () => {
       .limit(1);
     expect(updated?.title).toBe("Quick Edited Dispatch Headline");
   });
+
+  it("renders new WP news/magazine layout blocks (editors_picks_mosaic, magazine_feature_split, compact_news_list, opinion_columns)", async () => {
+    const db = getDb(env.DB);
+    await db.insert(homepageBlocks).values([
+      {
+        type: "editors_picks_mosaic",
+        title: "Editorial Mosaic Picks",
+        configJson: JSON.stringify({ limit: 6 }),
+        sortOrder: 94,
+        isEnabled: true,
+      },
+      {
+        type: "magazine_feature_split",
+        title: "Feature Split Focus",
+        configJson: JSON.stringify({ categorySlug: "technology", limit: 5 }),
+        sortOrder: 95,
+        isEnabled: true,
+      },
+      {
+        type: "compact_news_list",
+        title: "Global News Wire",
+        configJson: JSON.stringify({ limit: 6 }),
+        sortOrder: 96,
+        isEnabled: true,
+      },
+      {
+        type: "opinion_columns",
+        title: "Opinion & Columns",
+        configJson: JSON.stringify({ limit: 3 }),
+        sortOrder: 97,
+        isEnabled: true,
+      },
+    ]);
+
+    const homeRes = await fetchWorker("/");
+    expect(homeRes.status).toBe(200);
+    const html = await homeRes.text();
+    expect(html).toContain("Editorial Mosaic Picks");
+    expect(html).toContain("Staff Briefing");
+    expect(html).toContain("Feature Split Focus");
+    expect(html).toContain("Global News Wire");
+    expect(html).toContain("Opinion &amp; Columns");
+    expect(html).toContain("Read Column");
+  });
 });

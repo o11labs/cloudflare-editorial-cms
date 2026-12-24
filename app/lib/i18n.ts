@@ -173,6 +173,7 @@ const CATEGORY_AR_BY_SLUG: Record<string, string> = {
   "culture-lifestyle": "ثقافة وأسلوب حياة",
   sports: "رياضة",
   videos: "فيديو",
+  arabic: "القسم العربي",
 };
 
 const CATEGORY_AR_BY_NAME: Record<string, string> = {
@@ -213,6 +214,8 @@ const MENU_LABEL_AR: Record<string, string> = {
   Contact: "تواصل معنا",
   "Contact Us": "تواصل معنا",
   "RSS Feed": "خلاصة RSS",
+  "Arabic Section": "القسم العربي",
+  "القسم العربي": "القسم العربي",
 };
 
 export function localizeMenuLabel(label: string, locale: string): string {
@@ -227,6 +230,10 @@ const BLOCK_TITLE_AR: Record<string, string> = {
   "Video Reports": "تقارير مصورة",
   "Latest Stories": "أحدث المقالات",
   "Daily Editorial Briefing": "النشرة البريدية اليومية",
+  "Editors' Picks": "اختيارات المحررين",
+  "In Focus": "ملف خاص",
+  "News Wire": "موجز الأخبار",
+  "Opinion & Analysis": "آراء وتحليلات",
 };
 
 export function localizeBlockTitle(

@@ -48,6 +48,10 @@ export const homepageBlockTypes = [
   "author_spotlight",
   "topic_hubs",
   "cta_banner",
+  "editors_picks_mosaic",
+  "magazine_feature_split",
+  "compact_news_list",
+  "opinion_columns",
 ] as const;
 export type HomepageBlockType = (typeof homepageBlockTypes)[number];
 

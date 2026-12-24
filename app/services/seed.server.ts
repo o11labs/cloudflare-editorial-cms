@@ -172,6 +172,15 @@ const SEED_CATEGORIES = [
     sortOrder: 6,
     showInNav: true,
   },
+  {
+    name: "القسم العربي",
+    slug: "arabic",
+    description: "تغطيات وتقارير حصرية باللغة العربية في التقنية والاقتصاد والثقافة.",
+    color: "#059669",
+    icon: "globe",
+    sortOrder: 7,
+    showInNav: true,
+  },
 ] as const;
 
 const SEED_TAGS = [
@@ -709,6 +718,243 @@ const SEED_ARTICLES: SeedArticleDef[] = [
       },
     ],
   },
+  {
+    title: "مستقبل الاقتصاد الرقمي في العالم العربي 2026",
+    slug: "future-arab-digital-economy-2026",
+    subtitle: "كيف تعيد المدفوعات الفورية والتجارة العابرة للحدود تشكيل الأسواق الناشئة",
+    excerpt:
+      "تقرير تحليلي يستعرض نمو الشركات التقنية العربية وتوسع البنية التحتية للمدفوعات السحابية في المنطقة.",
+    primaryCategorySlug: "arabic",
+    categorySlugs: ["arabic", "trending"],
+    tagSlugs: ["middle-east", "analysis", "featured"],
+    isBreaking: false,
+    isFeatured: true,
+    videoUrl: null,
+    viewCount: 1640,
+    hoursAgo: 4,
+    seoTitle: "مستقبل الاقتصاد الرقمي في العالم العربي 2026",
+    seoDescription:
+      "تحليل معمق لمؤشرات الاقتصاد الرقمي والمدفوعات السحابية في الأسواق العربية.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "يشهد الاقتصاد الرقمي العربي تحولاً متسارعاً مدفوعاً بانتشار المدفوعات الفورية وارتفاع استثمارات البنية التحتية السحابية في العواصم الإقليمية.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "منصات رقمية بلا حدود جغرافية",
+      },
+      {
+        type: "paragraph",
+        text: "تستفيد الشركات الناشئة اليوم من الخدمات الموزعة لتقديم تطبيقات مالية وإعلامية عالية الاعتمادية بتكلفة تشغيلية منخفضة.",
+      },
+    ],
+  },
+  {
+    title: "الصحافة الاستقصائية في عصر المصادر المفتوحة والتحقق الرقمي",
+    slug: "investigative-journalism-osint-arabic",
+    subtitle: "أدوات التحقق من الصور والبيانات الجغرافية في غرف الأخبار الحديثة",
+    excerpt:
+      "تعرف على المنهجيات التي تعتمدها فرق التحقق العربية لفحص الروايات البصرية وبناء تقارير موثقة.",
+    primaryCategorySlug: "arabic",
+    categorySlugs: ["arabic", "breaking-news"],
+    tagSlugs: ["editorial", "analysis"],
+    isBreaking: true,
+    isFeatured: false,
+    videoUrl: null,
+    viewCount: 1290,
+    hoursAgo: 7,
+    seoTitle: "الصحافة الاستقصائية والتحقق الرقمي باللغة العربية",
+    seoDescription:
+      "دليل عملي لاستخدام المصادر المفتوحة والتحقق البصري في غرف الأخبار العربية.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "أصبحت أدوات التحقق من المصادر المفتوحة ركيزة أساسية في العمل الصحفي المعاصر لضمان دقة المعلومات قبل النشر.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "توثيق البيانات وبناء الثقة",
+      },
+      {
+        type: "paragraph",
+        text: "يعتمد الصحفيون على مطابقة التوقيت الزمني وصور الأقمار الصناعية لتقديم سياق متكامل للقارئ العربي.",
+      },
+    ],
+  },
+  {
+    title: "تصميم الواجهات العربية: من الخط الكلاسيكي إلى الطباعة الرقمية الحديثة",
+    slug: "modern-arabic-typography-digital-design",
+    subtitle: "مبادئ القراءة السريعة وتوازن المسافات في المنصات الإخبارية",
+    excerpt:
+      "كيف تطور التصميم العربي على الويب ليجمع بين وضوح الخطوط الهندسية وراحة القراءة على الهواتف الذكية.",
+    primaryCategorySlug: "arabic",
+    categorySlugs: ["arabic", "culture-lifestyle"],
+    tagSlugs: ["editorial", "featured"],
+    isBreaking: false,
+    isFeatured: false,
+    videoUrl: null,
+    viewCount: 1120,
+    hoursAgo: 10,
+    seoTitle: "تصميم الواجهات والطباعة الرقمية العربية",
+    seoDescription:
+      "معايير تصميم المواقع الإخبارية العربية وتجربة القراءة من اليمين إلى اليسار.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "يمثل التوازن البصري في الواجهات العربية عاملاً حاسماً في بقاء القارئ داخل المقال وإكمال القراءة حتى النهاية.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "قواعد التباين وارتفاع السطر",
+      },
+      {
+        type: "paragraph",
+        text: "تساعد الخطوط الحديثة مثل IBM Plex Sans Arabic على منح العناوين والفقرات إيقاعاً واضحاً ومريحاً للعين.",
+      },
+    ],
+  },
+  {
+    title: "سباق الحوسبة السحابية وتوطين مراكز البيانات في الشرق الأوسط",
+    slug: "cloud-computing-data-centers-middle-east",
+    subtitle: "استثمارات بمليارات الدولارات لتقليص زمن الاستجابة ودعم الذكاء الاصطناعي",
+    excerpt:
+      "نظرة على التوسع المتسارع في مراكز البيانات الإقليمية وأثره المباشر على سرعة المواقع والتطبيقات العربية.",
+    primaryCategorySlug: "arabic",
+    categorySlugs: ["arabic", "technology"],
+    tagSlugs: ["ai", "middle-east"],
+    isBreaking: false,
+    isFeatured: false,
+    videoUrl: null,
+    viewCount: 1410,
+    hoursAgo: 14,
+    seoTitle: "مراكز البيانات والحوسبة السحابية في الشرق الأوسط",
+    seoDescription:
+      "كيف تسهم مراكز البيانات الإقليمية في تسريع الخدمات الرقمية العربية.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "تتسابق كبرى الشركات التقنية لافتتاح مناطق سحابية ونقاط حضور قريبة من المستخدمين في العالم العربي.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "تقليص زمن الوصول إلى أقل من 30 مللي ثانية",
+      },
+      {
+        type: "paragraph",
+        text: "ينعكس قرب الخوادم مباشرة على سرعة تحميل الصفحات وتجربة البث التفاعلي للمحتوى العربي.",
+      },
+    ],
+  },
+  {
+    title: "كيف تغير المدن الذكية خريطة النقل والطاقة في المنطقة",
+    slug: "smart-cities-transport-energy-arab-region",
+    subtitle: "من شبكات الاستشعار الحضرية إلى إدارة الأحمال الكهربائية بالذكاء الاصطناعي",
+    excerpt:
+      "مشاريع التخطيط العمراني الحديثة تدمج البيانات اللحظية لتقليل الازدحام المروري وخفض استهلاك الطاقة.",
+    primaryCategorySlug: "arabic",
+    categorySlugs: ["arabic", "trending"],
+    tagSlugs: ["ai", "analysis"],
+    isBreaking: false,
+    isFeatured: false,
+    videoUrl: null,
+    viewCount: 890,
+    hoursAgo: 20,
+    seoTitle: "المدن الذكية والنقل المستدام في العالم العربي",
+    seoDescription:
+      "تطبيقات الذكاء الاصطناعي في شبكات النقل والطاقة بالمدن العربية الحديثة.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "تعتمد البلديات الحديثة على نماذج التنبؤ المروري وإدارة الطاقة الذكية لتحسين جودة الحياة في الأحياء السكنية.",
+      },
+    ],
+  },
+  {
+    title: "المحتوى العربي على المنصات السحابية: فرص النمو والتحديات",
+    slug: "arabic-content-cloud-platforms-growth",
+    subtitle: "نحو منظومة نشر مستدامة تدعم الصحافة المتخصصة والبودكاست والتقارير المصورة",
+    excerpt:
+      "دراسة ترصد تفضيلات القارئ العربي في النشرات البريدية والمحتوى التفاعلي سريع التحميل.",
+    primaryCategorySlug: "arabic",
+    categorySlugs: ["arabic", "culture-lifestyle"],
+    tagSlugs: ["editorial", "middle-east"],
+    isBreaking: false,
+    isFeatured: false,
+    videoUrl: null,
+    viewCount: 950,
+    hoursAgo: 26,
+    seoTitle: "نمو المحتوى العربي الرقمي على المنصات السحابية",
+    seoDescription:
+      "اتجاهات القراءة والنشرات البريدية في الإعلام العربي الرقمي.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "يزداد إقبال القراء العرب على المنصات المستقلة التي تقدم تحليلات رصينة وتجربة تصفح خالية من الإعلانات المزعجة.",
+      },
+    ],
+  },
+  {
+    title: "Inside the Economics of Reader-Supported Digital Magazines",
+    slug: "economics-reader-supported-digital-magazines",
+    subtitle: "Why lean edge-native publications outperform legacy ad-heavy portals",
+    excerpt:
+      "Lowering infrastructure overhead lets independent editorial teams invest directly in original reporting and design.",
+    primaryCategorySlug: "culture-lifestyle",
+    categorySlugs: ["culture-lifestyle", "trending"],
+    tagSlugs: ["editorial", "analysis"],
+    isBreaking: false,
+    isFeatured: false,
+    videoUrl: null,
+    viewCount: 1320,
+    hoursAgo: 15,
+    seoTitle: "Economics of Reader-Supported Digital Magazines",
+    seoDescription:
+      "How lean edge architecture supports sustainable independent journalism.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "Modern independent magazines no longer need expensive multi-tier server clusters to handle viral traffic spikes.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Sustainable margins through edge efficiency",
+      },
+      {
+        type: "paragraph",
+        text: "With serverless databases and KV page caching, editorial studios keep infrastructure predictable while scaling globally.",
+      },
+    ],
+  },
+  {
+    title: "Zero-Origin Video Workflows: Streaming Field Reports from the Edge",
+    slug: "zero-origin-video-workflows-field-reports",
+    subtitle: "Delivering crisp visual dispatches without heavy media transcoding pipelines",
+    excerpt:
+      "Field correspondents are pairing lightweight web players with global edge caching for instant video storytelling.",
+    primaryCategorySlug: "videos",
+    categorySlugs: ["videos", "technology"],
+    tagSlugs: ["featured", "editorial"],
+    isBreaking: false,
+    isFeatured: false,
+    videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    viewCount: 1180,
+    hoursAgo: 22,
+    seoTitle: "Zero-Origin Video Workflows for Newsrooms",
+    seoDescription:
+      "How modern newsrooms deliver fast field video reports from the edge.",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "Visual storytelling is central to digital journalism, and fast-loading video embeds ensure mobile readers never bounce.",
+      },
+    ],
+  },
 ];
 
 interface SeedPageDef {
@@ -816,7 +1062,8 @@ const SEED_MENUS: Array<{
       { label: "Culture", urlOrRef: "/category/culture-lifestyle", target: "_self", sortOrder: 4 },
       { label: "Sports", urlOrRef: "/category/sports", target: "_self", sortOrder: 5 },
       { label: "Videos", urlOrRef: "/category/videos", target: "_self", sortOrder: 6 },
-      { label: "About", urlOrRef: "/page/about", target: "_self", sortOrder: 7 },
+      { label: "القسم العربي", urlOrRef: "/category/arabic", target: "_self", sortOrder: 7 },
+      { label: "About", urlOrRef: "/page/about", target: "_self", sortOrder: 8 },
     ],
   },
   {
@@ -863,31 +1110,66 @@ const SEED_HOMEPAGE_BLOCKS: Array<{
     isEnabled: true,
   },
   {
+    type: "editors_picks_mosaic",
+    title: "Editors' Picks",
+    configJson: JSON.stringify({ limit: 6 }),
+    sortOrder: 3,
+    isEnabled: true,
+  },
+  {
     type: "category_grid",
     title: "Technology & AI",
     configJson: JSON.stringify({ categorySlug: "technology", limit: 4 }),
-    sortOrder: 3,
+    sortOrder: 4,
+    isEnabled: true,
+  },
+  {
+    type: "magazine_feature_split",
+    title: "In Focus",
+    configJson: JSON.stringify({ categorySlug: "culture", limit: 5 }),
+    sortOrder: 5,
     isEnabled: true,
   },
   {
     type: "ad_slot",
     title: "Header Leaderboard",
     configJson: JSON.stringify({ slotKey: "headerSlotId", format: "horizontal" }),
-    sortOrder: 4,
+    sortOrder: 6,
     isEnabled: true,
   },
   {
     type: "video_strip",
     title: "Video Reports",
     configJson: JSON.stringify({ limit: 4 }),
-    sortOrder: 5,
+    sortOrder: 7,
+    isEnabled: true,
+  },
+  {
+    type: "compact_news_list",
+    title: "News Wire",
+    configJson: JSON.stringify({ limit: 6 }),
+    sortOrder: 8,
+    isEnabled: true,
+  },
+  {
+    type: "opinion_columns",
+    title: "Opinion & Analysis",
+    configJson: JSON.stringify({ limit: 3 }),
+    sortOrder: 9,
     isEnabled: true,
   },
   {
     type: "latest_stream",
     title: "Latest Stories",
     configJson: JSON.stringify({ limit: 8 }),
-    sortOrder: 6,
+    sortOrder: 10,
+    isEnabled: true,
+  },
+  {
+    type: "category_grid",
+    title: "القسم العربي",
+    configJson: JSON.stringify({ categorySlug: "arabic", limit: 4 }),
+    sortOrder: 11,
     isEnabled: true,
   },
   {
@@ -896,7 +1178,7 @@ const SEED_HOMEPAGE_BLOCKS: Array<{
     configJson: JSON.stringify({
       subtitle: "Verified reporting in English and Arabic delivered every morning.",
     }),
-    sortOrder: 7,
+    sortOrder: 12,
     isEnabled: true,
   },
 ];
@@ -1168,6 +1450,50 @@ export async function topUpDemoArticles(
   db: Database,
   d1: D1Database,
 ): Promise<number> {
+  await db
+    .insert(categories)
+    .values([...SEED_CATEGORIES])
+    .onConflictDoNothing({ target: categories.slug });
+
+  await db
+    .insert(tags)
+    .values([...SEED_TAGS])
+    .onConflictDoNothing({ target: tags.slug });
+
+  const existingBlocks = await db
+    .select({
+      type: homepageBlocks.type,
+      title: homepageBlocks.title,
+      sortOrder: homepageBlocks.sortOrder,
+    })
+    .from(homepageBlocks);
+  const existingBlockKeys = new Set(
+    existingBlocks.map((b) => `${b.type}:${b.title ?? ""}`),
+  );
+  const existingSingleTypes = new Set(
+    existingBlocks
+      .filter((b) => b.type !== "category_grid" && b.type !== "ad_slot")
+      .map((b) => b.type),
+  );
+  const maxSortOrder = existingBlocks.reduce(
+    (max, b) => Math.max(max, b.sortOrder),
+    0,
+  );
+  const missingBlocks = SEED_HOMEPAGE_BLOCKS.filter((b) => {
+    if (b.type !== "category_grid" && b.type !== "ad_slot") {
+      return !existingSingleTypes.has(b.type);
+    }
+    return !existingBlockKeys.has(`${b.type}:${b.title}`);
+  });
+  if (missingBlocks.length > 0) {
+    await db.insert(homepageBlocks).values(
+      missingBlocks.map((b, idx) => ({
+        ...b,
+        sortOrder: maxSortOrder + idx + 1,
+      })),
+    );
+  }
+
   const existingArticles = await db
     .select({ slug: articles.slug })
     .from(articles);
@@ -1265,7 +1591,7 @@ export async function topUpDemoArticles(
       ftsEntries.map((entry) =>
         d1
           .prepare(
-            "INSERT INTO articles_fts (article_id, title, excerpt, content_plain) VALUES (?, ?, ?, ?)",
+            "INSERT INTO articles_fts (article_id, title, excerpt, plain_text) VALUES (?, ?, ?, ?)",
           )
           .bind(entry.articleId, entry.title, entry.excerpt, entry.plainText),
       ),

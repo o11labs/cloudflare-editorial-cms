@@ -414,4 +414,19 @@ describe("Public editorial magazine & SEO routes", () => {
     expect(arHtml).toContain('dir="rtl"');
     expect(arHtml).toContain("الذكاء الاصطناعي في غرف الأخبار العربية");
   });
+
+  it("renders dedicated /category/arabic section with dir=rtl and Arabic demo stories even when site is LTR", async () => {
+    const homeRes = await fetchWorker("/");
+    expect(homeRes.status).toBe(200);
+    const homeHtml = await homeRes.text();
+    expect(homeHtml).toContain("القسم العربي");
+    expect(homeHtml).toContain('dir="rtl"');
+
+    const catRes = await fetchWorker("/category/arabic");
+    expect(catRes.status).toBe(200);
+    const catHtml = await catRes.text();
+    expect(catHtml).toContain('dir="rtl"');
+    expect(catHtml).toContain('lang="ar"');
+    expect(catHtml).toContain("مستقبل الاقتصاد الرقمي في العالم العربي 2026");
+  });
 });
